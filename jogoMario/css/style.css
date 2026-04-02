@@ -1,0 +1,152 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.game-board{
+    width: 100%;
+    height: 100vh;
+    border-bottom: 25px solid rgb(35, 160, 35);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#ff9d2c, #E0F6FF);
+    transition: background 2s ease; 
+}
+
+.game-board.night-mode { background: linear-gradient(#120c38, #2a2a52); }
+
+/* HUD (Interface de Usuário) */
+.hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.game-board.night-mode .hud {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+}
+
+/* TELAS DE MENU */
+.start-screen, .pause-screen, .game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 30;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.pause-screen { display: none; background-color: rgba(0, 0, 0, 0.9); color: white; }
+.game-over-screen { display: none; }
+
+h1 { font-family: sans-serif; color: #e52521; font-size: 50px; margin-bottom: 20px; text-shadow: 2px 2px #000; }
+p { font-family: sans-serif; font-size: 20px; color: #333; }
+.pause-screen p { color: white; }
+
+.char-select { margin-top: 20px; display: flex; gap: 15px; justify-content: center; }
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background-color: #23a023;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px #1a751a;
+}
+button:active { box-shadow: none; transform: translateY(4px); }
+
+/* LEVEL UP MSG */
+.level-up-msg {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 60px;
+    font-weight: bold;
+    color: #ffce00;
+    text-shadow: 3px 3px #000;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+/* SPRITES GERAIS */
+.entity { position: absolute; z-index: 5; right: -150px; }
+
+/* Obstáculo Dinâmico */
+.obstacle { bottom: 0; width: 80px; }
+
+/* Powerup Dinâmico */
+.powerup { bottom: 150px; width: 40px; }
+
+/* Jogador */
+.mario {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    z-index: 6;
+    transition: filter 0.2s;
+}
+
+/* Efeitos Especiais no Jogador */
+.flash { animation: damage-flash 0.2s infinite; }
+.star-power { filter: drop-shadow(0 0 15px yellow) hue-rotate(90deg); animation: damage-flash 0.1s infinite; }
+
+/* CENÁRIO (PARALLAX) */
+.scenery { position: absolute; right: -800px; z-index: 1; }
+.clouds { width: 550px; top: 50px; z-index: 2; }
+.clouds-back { width: 350px; top: 150px; opacity: 0.6; z-index: 1; }
+.mountain { width: 600px; bottom: 0; z-index: 1; opacity: 0.8; }
+.bush { width: 150px; bottom: 0; z-index: 3; }
+
+/* ANIMAÇÕES CSS */
+.animate-obstacle { animation: move-left 2s infinite linear; }
+.animate-powerup { animation: move-left 3.5s infinite linear; }
+.animate-clouds { animation: move-left 20s infinite linear; }
+.animate-clouds-back { animation: move-left 35s infinite linear; }
+.animate-mountain { animation: move-left 45s infinite linear; }
+.animate-bush { animation: move-left 12s infinite linear; }
+.jump { animation: jump 500ms ease-out; }
+
+@keyframes move-left {
+    from { right: -200px; }
+    to { right: 100vw; }
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    40% { bottom: 200px; }
+    50% { bottom: 200px; }
+    60% { bottom: 200px; }
+    100% { bottom: 0; }
+}
+
+@keyframes damage-flash {
+    0% { opacity: 1; }
+    50% { opacity: 0.2; }
+    100% { opacity: 1; }
+}

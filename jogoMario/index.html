@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js" defer></script>
+    <title>Mario Jump - Ultimate Edition</title>
+</head>
+<body>
+    <div class="game-board" id="board">
+        
+        <div class="hud">
+            <div class="hud-item">Vidas: <span id="lives-value">❤️❤️❤️</span></div>
+            <div class="hud-item">Level: <span id="level-value">1</span></div>
+            <div class="hud-item">Pontos: <span id="score-value">0</span></div>
+            <div class="hud-item">Recorde: <span id="high-score-value">0</span></div>
+        </div>
+
+        <div class="level-up-msg" id="level-up-msg">LEVEL UP!</div>
+
+        <div class="start-screen" id="start-screen">
+            <h1>SUPER JUMP</h1>
+            <p>Escolha seu personagem para começar:</p>
+            <div class="char-select">
+                <button onclick="startGame('mario')">Jogar com Mario</button>
+                <button onclick="startGame('luigi')">Jogar com Luigi</button>
+            </div>
+            <p style="font-size: 14px; margin-top: 15px;">('P' para Pausar)</p>
+        </div>
+
+        <div class="pause-screen" id="pause-screen">
+            <h1>PAUSADO</h1>
+            <p>Pressione 'P' para continuar</p>
+        </div>
+
+        <img src="./images/mountain.png" class="scenery mountain" id="mountain" alt="">
+        <img src="./images/clouds.png" class="scenery clouds-back" id="clouds-back" alt="">
+        <img src="./images/clouds.png" class="scenery clouds" id="clouds" alt="">
+        <img src="./images/bush.png" class="scenery bush" id="bush" alt="">
+
+        <img src="./images/coin.png" class="entity powerup" id="powerup" data-type="coin" alt="">
+        
+        <img src="./images/pipe.png" class="entity obstacle" id="obstacle" alt="">
+        
+        <img src="./images/mario.gif" class="mario" id="mario" alt="">
+
+        <div class="game-over-screen" id="game-over">
+            <h1>GAME OVER</h1>
+            <button onclick="restart()">Tentar Novamente</button>
+        </div>
+    </div>
+
+    <audio id="audio-jump" src="./images/pulo.mp3"></audio>
+    <audio id="audio-gameover" src="./images/gameover.mp3"></audio>
+    <audio id="audio-coin" src="./images/moeda.mp3"></audio>
+    <audio id="audio-1up" src="./images/1up.mp3"></audio>
+    <audio id="audio-powerdown" src="./images/dano.mp3"></audio>
+</body>
+</html>
